@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Keys Piano Academy | Piano Lessons for Kids</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #182747;
+  --purple: #7864D8;
+  --yellow: #FFD66B;
+  --cream: #FFF9EF;
+  --text: #29334A;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: white;
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+header {
+  padding: 20px 0;
+  background: white;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.logo span { color: var(--purple); }
+
+nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+nav a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.nav-btn, .btn {
+  background: var(--purple);
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 800;
+  display: inline-block;
+}
+
+/* HERO */
+.hero {
+  background: var(--cream);
+  padding: 85px 0;
+  overflow: hidden;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  background: #EEE9FF;
+  color: var(--purple);
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.1;
+  color: var(--navy);
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: var(--purple); }
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  max-width: 480px;
+}
+
+.hero-image {
+  min-height: 390px;
+  border-radius: 30px;
+  background:
+    linear-gradient(0deg, rgba(24,39,71,.15), rgba(24,39,71,.02)),
+    url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1000')
+    center/cover;
+  position: relative;
+}
+
+.image-note {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 15px;
+  font-weight: 800;
+}
+
+/* STATS */
+.stats {
+  padding: 30px 0;
+  background: var(--navy);
+  color: white;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  gap: 20px;
+}
+
+.stats strong {
+  display: block;
+  color: var(--yellow);
+  font-size: 25px;
+}
+
+/* SECTIONS */
+section { padding: 80px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.benefit {
+  padding: 30px;
+  border-radius: 20px;
+  background: var(--cream);
+}
+
+.benefit .icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.benefit h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+/* ABOUT */
+.about {
+  background: #F5F3FF;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.about-image {
+  min-height: 350px;
+  background: url('https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=900') center/cover;
+  border-radius: 25px;
+}
+
+.about h2 {
+  font-size: 36px;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.about p { margin-bottom: 20px; }
+
+/* LESSONS */
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.lesson {
+  padding: 30px;
+  border: 1px solid #eee;
+  border-radius: 20px;
+}
+
+.lesson h3 {
+  color: var(--purple);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+/* CONTACT FORM */
+.contact {
+  background: var(--cream);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.contact h2 {
+  font-size: 36px;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.contact-info p { margin: 15px 0; }
+
+form {
+  background: white;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.06);
+}
+
+form label {
+  display: block;
+  font-weight: 800;
+  margin: 15px 0 6px;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+form button {
+  width: 100%;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 30px 0;
+  text-align: center;
+}
+
+footer span { color: var(--yellow); }
+
+/* MOBILE */
+@media(max-width: 768px) {
+  nav ul { display: none; }
+
+  .hero-content,
+  .about-content,
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero { padding: 55px 0; }
+  .hero-image { min-height: 280px; }
+
+  .benefit-grid { grid-template-columns: 1fr; }
+  .lesson-grid { grid-template-columns: 1fr; }
+
+  .stats-grid { grid-template-columns: 1fr; }
+
+  section { padding: 60px 0; }
+  .section-heading h2,
+  .about h2,
+  .contact h2 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Little <span>Keys</span> 🎹</div>
+
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-btn">Book a Lesson</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+  <div class="container hero-content">
+
+    <div>
+      <span class="tag">🎵 Music Made Fun!</span>
+
+      <h1>
+        Little Fingers.<br>
+        <span>Big Musical</span><br>
+        Dreams.
+      </h1>
+
+      <p>
+        Helping primary school children discover the joy
+        of music through fun, engaging and personalised
+        piano lessons.
+      </p>
+
+      <a href="#contact" class="btn">Start Your Child's Journey →</a>
+    </div>
+
+    <div class="hero-image">
+      <div class="image-note">
+        🎹 Every child can learn music!
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container stats-grid">
+    <div>
+      <strong>Fun</strong>
+      <span>Learning Experience</span>
+    </div>
+
+    <div>
+      <strong>1-on-1</strong>
+      <span>Personal Attention</span>
+    </div>
+
+    <div>
+      <strong>All Levels</strong>
+      <span>Beginners Welcome</span>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section>
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>More Than Just Piano Lessons</h2>
+      <p>We help children develop valuable life skills while discovering their musical talents.</p>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit">
+        <div class="icon">🧠</div>
+        <h3>Better Concentration</h3>
+        <p>Develop focus, listening skills and mental coordination.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="icon">🌟</div>
+        <h3>Build Confidence</h3>
+        <p>Celebrate every achievement and encourage self-expression.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="icon">🎼</div>
+        <h3>Musical Creativity</h3>
+        <p>Explore melodies, rhythm and the excitement of creating music.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-content">
+
+    <div class="about-image"></div>
+
+    <div>
+      <span class="tag">A Passion for Music</span>
+      <h2>Making Music a Beautiful Part of Childhood</h2>
+
+      <p>
+        Every child deserves an opportunity to explore
+        their creativity. Our piano lessons provide a
+        supportive and enjoyable environment where
+        young learners can grow at their own pace.
+      </p>
+
+      <p>
+        From learning the basics to playing their
+        favourite tunes, we make every lesson a
+        rewarding experience.
+      </p>
+
+      <a href="#contact" class="btn">Enquire About Lessons</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Our Piano Lessons</h2>
+      <p>Simple, structured and enjoyable learning for young musicians.</p>
+    </div>
+
+    <div class="lesson-grid">
+
+      <div class="lesson">
+        <h3>🌱 Beginner Piano</h3>
+        <p>Introduction to piano keys, finger positioning,
+        musical notes and simple melodies.</p>
+      </div>
+
+      <div class="lesson">
+        <h3>🎵 Developing Skills</h3>
+        <p>Improve piano techniques, rhythm, reading
+        music and playing complete songs.</p>
+      </div>
+
+      <div class="lesson">
+        <h3>🎹 Personalised Lessons</h3>
+        <p>Lessons adapted to each child's age,
+        ability and learning pace.</p>
+      </div>
+
+      <div class="lesson">
+        <h3>🏆 Musical Progress</h3>
+        <p>Build confidence through regular practice,
+        achievable goals and performance opportunities.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section class="contact" id="contact">
+  <div class="container contact-content">
+
+    <div class="contact-info">
+      <span class="tag">Let's Get Started!</span>
+
+      <h2>Give Your Child the Gift of Music.</h2>
+
+      <p>
+        Interested in piano lessons for your child?
+        Get in touch and let's discuss how we can
+        begin their musical journey.
+      </p>
+
+      <p>📍 Location: [Your Teaching Location]</p>
+      <p>📞 Phone: [Your Phone Number]</p>
+      <p>🎹 Private Piano Lessons for Primary School Children</p>
+    </div>
+
+    <form action="#" method="POST">
+
+      <h3>Lesson Enquiry Form</h3>
+      <p>Fill in the details and we'll get back to you.</p>
+
+      <label for="parent">Parent/Guardian Name</label>
+      <input type="text" id="parent" name="parent"
+      placeholder="Your full name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone"
+      placeholder="Your phone number" required>
+
+      <label for="child">Child's Name</label>
+      <input type="text" id="child" name="child"
+      placeholder="Child's name" required>
+
+      <label for="age">Child's Age</label>
+      <select id="age" name="age" required>
+        <option value="">Select age</option>
+        <option>5-7 years</option>
+        <option>8-10 years</option>
+        <option>11-13 years</option>
+      </select>
+
+      <label for="experience">Previous Piano Experience</label>
+      <select id="experience" name="experience">
+        <option>Complete beginner</option>
+        <option>Some experience</option>
+        <option>Already learning piano</option>
+      </select>
+
+      <label for="message">Additional Information</label>
+      <textarea id="message" name="message"
+      placeholder="Tell us about your preferred lesson schedule..."></textarea>
+
+      <button type="submit" class="btn">
+        Send Lesson Enquiry →
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>Little Keys Piano Academy</span>. All Rights Reserved.</p>
+    <p>Making little musical dreams come true. 🎹</p>
+  </div>
+</footer>
+
+</body>
+</html>
